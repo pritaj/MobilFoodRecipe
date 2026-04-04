@@ -20,6 +20,9 @@ public interface MealDao {
     @Query("SELECT * FROM favorites")
     LiveData<List<MealEntity>> getAllFavorites();
 
+    @Query("SELECT COUNT(*) FROM favorites WHERE id = :id")
+    LiveData<Integer> isFavoriteById(String id);
+
     @Query("SELECT * FROM favorites WHERE id = :id")
     MealEntity getFavoriteById(String id);
 }

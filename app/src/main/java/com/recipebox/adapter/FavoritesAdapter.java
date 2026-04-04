@@ -15,15 +15,23 @@ import java.util.List;
 public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.FavoriteViewHolder> {
 
     private List<MealEntity> meals;
-    private final OnFavoriteClickListener listener;
+    private final OnFavoriteClickListener clickListener;
+    private final OnFavoriteLongClickListener longClickListener;
 
     public interface OnFavoriteClickListener {
         void onFavoriteClick(MealEntity meal);
     }
 
-    public FavoritesAdapter(List<MealEntity> meals, OnFavoriteClickListener listener) {
+    public interface OnFavoriteLongClickListener {
+        void onFavoriteLongClick(MealEntity meal);
+    }
+
+    public FavoritesAdapter(List<MealEntity> meals,
+                            OnFavoriteClickListener clickListener,
+                            OnFavoriteLongClickListener longClickListener) {
         this.meals = meals;
-        this.listener = listener;
+        this.clickListener = clickListener;
+        this.longClickListener = longClickListener;
     }
 
     @NonNull
@@ -41,7 +49,11 @@ public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.Favo
         Glide.with(holder.itemView.getContext())
                 .load(meal.getThumbnail())
                 .into(holder.ivMeal);
-        holder.itemView.setOnClickListener(v -> listener.onFavoriteClick(meal));
+        holder.itemView.setOnClickListener(v -> clickListener.onFavoriteClick(meal));
+        holder.itemView.setOnLongClickListener(v -> {
+            longClickListener.onFavoriteLongClick(meal);
+            return true;
+        });
     }
 
     @Override

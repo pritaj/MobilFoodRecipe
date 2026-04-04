@@ -112,4 +112,17 @@ public class MealRepository {
     public MealEntity getFavoriteById(String id) {
         return mealDao.getFavoriteById(id);
     }
+
+    public LiveData<Integer> isFavoriteById(String id) {
+        return mealDao.isFavoriteById(id);
+    }
+
+    public LiveData<Boolean> isFavorite(String id) {
+        MutableLiveData<Boolean> result = new MutableLiveData<>();
+        executor.execute(() -> {
+            MealEntity meal = mealDao.getFavoriteById(id);
+            result.postValue(meal != null);
+        });
+        return result;
+    }
 }

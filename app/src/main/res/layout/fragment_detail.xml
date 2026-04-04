@@ -74,12 +74,13 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"/>
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
+        <ImageButton
             android:id="@+id/fabFavorite"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_margin="16dp"
-            android:src="@drawable/ic_star"
+            android:background="@android:color/transparent"
+            android:src="@android:drawable/btn_star_big_off"
             app:layout_constraintTop_toTopOf="@id/ivMealImage"
             app:layout_constraintEnd_toEndOf="parent"/>
 

@@ -19,6 +19,10 @@ public class DetailViewModel extends AndroidViewModel {
         repository = new MealRepository(application);
     }
 
+    public LiveData<Integer> isFavorite(String id) {
+        return repository.isFavoriteById(id);
+    }
+
     public void getMealById(String id) {
         repository.getMealById(id).observeForever(response -> {
             mealDetail.setValue(response);

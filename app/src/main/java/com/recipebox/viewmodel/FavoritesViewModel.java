@@ -19,4 +19,8 @@ public class FavoritesViewModel extends AndroidViewModel {
     public LiveData<List<MealEntity>> getAllFavorites() {
         return repository.getAllFavorites();
     }
+
+    public void deleteFavorite(MealEntity meal) {
+        repository.deleteFavorite(meal);
+    }
 }
