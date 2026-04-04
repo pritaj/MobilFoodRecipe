@@ -7,21 +7,33 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.recipebox.ui.home.HomeFragment"
-        android:label="Főoldal" />
+        android:label="Főoldal">
+        <action
+            android:id="@+id/action_homeFragment_to_detailFragment"
+            app:destination="@id/detailFragment"/>
+    </fragment>
 
     <fragment
         android:id="@+id/searchFragment"
         android:name="com.recipebox.ui.search.SearchFragment"
-        android:label="Keresés" />
+        android:label="Keresés">
+        <action
+            android:id="@+id/action_searchFragment_to_detailFragment"
+            app:destination="@id/detailFragment"/>
+    </fragment>
 
     <fragment
         android:id="@+id/favoritesFragment"
         android:name="com.recipebox.ui.favorites.FavoritesFragment"
-        android:label="Kedvencek" />
+        android:label="Kedvencek">
+        <action
+            android:id="@+id/action_favoritesFragment_to_detailFragment"
+            app:destination="@id/detailFragment"/>
+    </fragment>
 
     <fragment
         android:id="@+id/detailFragment"
         android:name="com.recipebox.ui.detail.DetailFragment"
-        android:label="Részletek" />
+        android:label="Részletek"/>
 
 </navigation>
