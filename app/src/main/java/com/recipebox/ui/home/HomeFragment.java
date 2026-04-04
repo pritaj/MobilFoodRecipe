@@ -51,6 +51,6 @@ public class HomeFragment extends Fragment {
         Bundle bundle = new Bundle();
         bundle.putString("categoryName", category.getName());
         Navigation.findNavController(requireView())
-                .navigate(R.id.action_homeFragment_to_detailFragment, bundle);
+                .navigate(R.id.action_homeFragment_to_mealsFragment, bundle);
     }
 }

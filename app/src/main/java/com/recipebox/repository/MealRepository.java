@@ -1,10 +1,18 @@
 package com.recipebox.repository;
 
+import android.content.Context;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import com.recipebox.database.AppDatabase;
+import com.recipebox.database.MealDao;
+import com.recipebox.database.MealEntity;
 import com.recipebox.network.ApiService;
 import com.recipebox.network.CategoryResponse;
 import com.recipebox.network.MealResponse;
 import com.recipebox.network.RetrofitClient;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -12,9 +20,13 @@ import retrofit2.Response;
 public class MealRepository {
 
     private final ApiService apiService;
+    private final MealDao mealDao;
+    private final ExecutorService executor;
 
-    public MealRepository() {
+    public MealRepository(Context context) {
         apiService = RetrofitClient.getInstance().getApiService();
+        mealDao = AppDatabase.getInstance(context).mealDao();
+        executor = Executors.newSingleThreadExecutor();
     }
 
     public MutableLiveData<CategoryResponse> getCategories() {
@@ -83,5 +95,21 @@ public class MealRepository {
             }
         });
         return data;
+    }
+
+    public void insertFavorite(MealEntity meal) {
+        executor.execute(() -> mealDao.insert(meal));
+    }
+
+    public void deleteFavorite(MealEntity meal) {
+        executor.execute(() -> mealDao.delete(meal));
+    }
+
+    public LiveData<List<MealEntity>> getAllFavorites() {
+        return mealDao.getAllFavorites();
+    }
+
+    public MealEntity getFavoriteById(String id) {
+        return mealDao.getFavoriteById(id);
     }
 }

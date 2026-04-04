@@ -9,7 +9,16 @@
         android:name="com.recipebox.ui.home.HomeFragment"
         android:label="Főoldal">
         <action
-            android:id="@+id/action_homeFragment_to_detailFragment"
+            android:id="@+id/action_homeFragment_to_mealsFragment"
+            app:destination="@id/mealsFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/mealsFragment"
+        android:name="com.recipebox.ui.meals.MealsFragment"
+        android:label="Receptek">
+        <action
+            android:id="@+id/action_mealsFragment_to_detailFragment"
             app:destination="@id/detailFragment"/>
     </fragment>
 
