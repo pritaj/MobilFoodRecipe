@@ -71,7 +71,7 @@ Egy kiválasztott recept teljes adatlapja: kép (Glide), hozzávalók, elkészí
 
 ---
 
-## Követelmények teljesítése
+### Követelmények teljesítése
 
 - Egyetlen Activity, több Fragment
 - ConstraintLayout alapú felületek
