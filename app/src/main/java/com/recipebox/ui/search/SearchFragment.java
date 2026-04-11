@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -23,6 +24,9 @@ public class SearchFragment extends Fragment {
 
     private SearchViewModel viewModel;
     private MealAdapter adapter;
+    private TextView tvSearchHint;
+    private TextView tvNoResults;
+    private RecyclerView rvSearchResults;
 
     @Nullable
     @Override
@@ -36,16 +40,25 @@ public class SearchFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        RecyclerView rvSearchResults = view.findViewById(R.id.rvSearchResults);
-        rvSearchResults.setLayoutManager(new GridLayoutManager(getContext(), 2));
+        rvSearchResults = view.findViewById(R.id.rvSearchResults);
+        tvSearchHint = view.findViewById(R.id.tvSearchHint);
+        tvNoResults = view.findViewById(R.id.tvNoResults);
 
+        rvSearchResults.setLayoutManager(new GridLayoutManager(getContext(), 2));
         adapter = new MealAdapter(null, this::onMealClick);
         rvSearchResults.setAdapter(adapter);
 
         viewModel = new ViewModelProvider(this).get(SearchViewModel.class);
         viewModel.searchResults.observe(getViewLifecycleOwner(), response -> {
-            if (response != null && response.getMeals() != null) {
+            if (response != null && response.getMeals() != null && !response.getMeals().isEmpty()) {
                 adapter.setMeals(response.getMeals());
+                rvSearchResults.setVisibility(View.VISIBLE);
+                tvNoResults.setVisibility(View.GONE);
+                tvSearchHint.setVisibility(View.GONE);
+            } else {
+                rvSearchResults.setVisibility(View.GONE);
+                tvNoResults.setVisibility(View.VISIBLE);
+                tvSearchHint.setVisibility(View.GONE);
             }
         });
 
@@ -56,7 +69,14 @@ public class SearchFragment extends Fragment {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (s.length() > 2) {
+                if (s.length() == 0) {
+                    // Üres mező – mutasd a hint szöveget
+                    tvSearchHint.setVisibility(View.VISIBLE);
+                    tvNoResults.setVisibility(View.GONE);
+                    rvSearchResults.setVisibility(View.GONE);
+                } else if (s.length() >= 1) {
+                    // 1 betűtől keres
+                    tvSearchHint.setVisibility(View.GONE);
                     viewModel.searchMeals(s.toString());
                 }
             }
