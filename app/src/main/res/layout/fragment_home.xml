@@ -12,10 +12,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Receptek"
-        android:textSize="24sp"
+        android:textSize="32sp"
         android:textStyle="bold"
-        android:padding="16dp"
-        android:textColor="#1A1A1A"/>
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="16dp"
+        android:textColor="#0D0C0C"
+        android:letterSpacing="0.05"
+        android:fontFamily="sans-serif-medium"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCategories"

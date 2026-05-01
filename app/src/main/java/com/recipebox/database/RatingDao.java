@@ -14,4 +14,7 @@ public interface RatingDao {
 
     @Query("SELECT * FROM ratings WHERE mealId = :mealId")
     LiveData<RatingEntity> getRatingByMealId(String mealId);
+
+    @Query("SELECT * FROM ratings WHERE mealId = :mealId")
+    RatingEntity getRatingByMealIdSync(String mealId);
 }

@@ -38,6 +38,14 @@
                 android:background="@drawable/gradient_overlay_strong"
                 app:layout_collapseMode="pin"/>
 
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:layout_marginTop="36dp"
+                app:layout_collapseMode="pin"
+                app:navigationIcon="@drawable/ic_arrow_back"/>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -46,6 +54,8 @@
                 android:gravity="end"
                 android:layout_marginTop="36dp"
                 android:layout_marginEnd="8dp"
+                android:clickable="false"
+                android:focusable="false"
                 app:layout_collapseMode="pin">
 
                 <ImageButton
@@ -53,17 +63,13 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:background="@android:color/transparent"
-                    android:src="@android:drawable/btn_star_big_off"/>
+                    android:src="@android:drawable/btn_star_big_off"
+                    android:clickable="true"
+                    android:focusable="true"/>
 
             </LinearLayout>
 
-            <androidx.appcompat.widget.Toolbar
-                android:id="@+id/toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:layout_marginTop="36dp"
-                app:layout_collapseMode="pin"
-                app:navigationIcon="@drawable/ic_arrow_back"/>
+
 
         </com.google.android.material.appbar.CollapsingToolbarLayout>
 
@@ -115,7 +121,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Hozzavalok"
+                android:text="Hozzávalók"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#1A1A1A"
@@ -139,7 +145,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Elkeszites"
+                android:text="Elkészítés"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#1A1A1A"
