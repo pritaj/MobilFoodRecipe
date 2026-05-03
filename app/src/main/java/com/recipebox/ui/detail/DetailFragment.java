@@ -22,6 +22,7 @@ import com.recipebox.network.Meal;
 import com.recipebox.viewmodel.DetailViewModel;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import android.content.Intent;
 
 public class DetailFragment extends Fragment {
 
@@ -50,6 +51,18 @@ public class DetailFragment extends Fragment {
         TextView tvIngredientsList = view.findViewById(R.id.tvIngredientsList);
         TextView tvInstructionsText = view.findViewById(R.id.tvInstructionsText);
         fabFavorite = view.findViewById(R.id.fabFavorite);
+        android.widget.Button btnShare = view.findViewById(R.id.btnShare);
+        btnShare.setOnClickListener(v -> {
+            if (currentMeal != null) {
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("text/plain");
+                shareIntent.putExtra(Intent.EXTRA_SUBJECT, currentMeal.getName() + " recept");
+                shareIntent.putExtra(Intent.EXTRA_TEXT,
+                        "🍽️ " + currentMeal.getName() + " recept a RecipeBox-ból!\n\n" +
+                                "Megnézheted itt: https://www.themealdb.com/meal/" + currentMeal.getId());
+                startActivity(Intent.createChooser(shareIntent, "Recept megosztása"));
+            }
+        });
         ratingBar = view.findViewById(R.id.ratingBar);
         tvRatingValue = view.findViewById(R.id.tvRatingValue);
         collapsingToolbar = view.findViewById(R.id.collapsingToolbar);
