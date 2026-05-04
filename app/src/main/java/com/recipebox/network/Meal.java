@@ -56,6 +56,11 @@ public class Meal {
     private String ingredient19;
     @SerializedName("strIngredient20")
     private String ingredient20;
+    @SerializedName("strYoutube")
+    private String youtubeUrl;
+
+    public String getYoutubeUrl() { return youtubeUrl; }
+
 
     public String getId() { return id; }
     public String getName() { return name; }

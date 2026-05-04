@@ -71,6 +71,8 @@ public class DetailFragment extends Fragment {
         collapsingToolbar.setExpandedTitleColor(android.graphics.Color.WHITE);
         collapsingToolbar.setCollapsedTitleTextColor(android.graphics.Color.WHITE);
 
+        androidx.appcompat.widget.AppCompatButton btnYoutube = view.findViewById(R.id.btnYoutube);
+
         // Vissza gomb
         androidx.appcompat.widget.Toolbar toolbar = view.findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v ->
@@ -105,6 +107,17 @@ public class DetailFragment extends Fragment {
                 collapsingToolbar.setTitle(currentMeal.getName());
                 Glide.with(this).load(currentMeal.getThumbnail()).into(ivMealImage);
                 tvInstructionsText.setText(currentMeal.getInstructions());
+                String youtubeUrl = currentMeal.getYoutubeUrl();
+                if (youtubeUrl != null && !youtubeUrl.isEmpty()) {
+                    btnYoutube.setVisibility(View.VISIBLE);
+                    btnYoutube.setOnClickListener(v -> {
+                        android.content.Intent intent = new android.content.Intent(
+                                android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse(youtubeUrl)
+                        );
+                        startActivity(intent);
+                    });
+                }
 
                 String[] ingredientList = {
                         currentMeal.getIngredient1(), currentMeal.getIngredient2(),
